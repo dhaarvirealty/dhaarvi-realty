@@ -33,6 +33,22 @@ export function logoHeight(logo: DeveloperLogo): number {
  * is shown, tinted taupe until hover/focus unless `logoMode: "original"`;
  * without one, the name is set as a Cormorant wordmark.
  */
+/**
+ * Desktop columns by partner count, so rows are always full: one row up to
+ * five, then balanced rows (six = 3 × 2; seven or eight = 4 per row). Six in
+ * one row would leave each cell ~106px, too narrow for the wider logos.
+ */
+const LG_COLS: Record<number, string> = {
+  1: "lg:grid-cols-1",
+  2: "lg:grid-cols-2",
+  3: "lg:grid-cols-3",
+  4: "lg:grid-cols-4",
+  5: "lg:grid-cols-5",
+  6: "lg:grid-cols-3",
+  7: "lg:grid-cols-4",
+  8: "lg:grid-cols-4",
+};
+
 export function Partners() {
   const listed = developers.filter((d) => countByDeveloper(d.slug) > 0);
   if (listed.length === 0) return null;
@@ -45,7 +61,7 @@ export function Partners() {
         <Stagger
           as="ul"
           itemAs="li"
-          className="grid grid-cols-2 gap-px bg-olive/10 ring-1 ring-olive/10 lg:col-span-9 lg:grid-cols-5 [&>*:last-child:nth-child(odd)]:col-span-2 lg:[&>*:last-child:nth-child(odd)]:col-span-1"
+          className={`grid grid-cols-2 gap-px bg-olive/10 ring-1 ring-olive/10 lg:col-span-9 ${LG_COLS[listed.length] ?? "lg:grid-cols-4"} [&>*:last-child:nth-child(odd)]:col-span-2 lg:[&>*:last-child:nth-child(odd)]:col-span-1`}
         >
           {listed.map((d) => (
             <PartnerCell key={d.slug} developer={d} count={countByDeveloper(d.slug)} />

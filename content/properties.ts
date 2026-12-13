@@ -312,6 +312,48 @@ const listed: Property[] = [
     order: 12,
     overview: "2 and 3 BHK apartments by Vaishnaoi Group in Mamidipally, from 1,303 to 2,113 sq.ft. Under construction, with possession in 2030.",
   }),
+  // Sources (docs/CONTENT.md):
+  //   [B] the developer's official brochure, "643402835O-1757133844255.pdf"
+  //       (Vision Infra, www.vidipl.com), supplied by the client; kept at
+  //       incoming/vision/arsha-brochure.pdf (not committed). pN = page N.
+  //   [M] the developer's message to the client: "VISION'S ARSHA – Lifestyle
+  //       Apartments @ Tellapur, on 100 feet Road …" (every fact used below is
+  //       also in [B]).
+  // Left out: price (none given); possession (not stated); status (not stated);
+  // "78% open space" ([M] only, not in [B]); "first-of-its-kind" ([B] p5).
+  // Map: [M] https://goo.gl/maps/oLRxkmxaa2XMy1Pw8 (could not be resolved to
+  // coordinates), so the page keeps the "Search on Google Maps" link.
+  // Images: renders from [B] (p10: "The brochure is conceptual presentation
+  // only and not a legal offering"), shown as "Artist's impression".
+  project({
+    slug: "visions-arsha",
+    name: "Vision's Arsha", // [B] p1 "Vision's ARSHA"
+    aliases: ["Arsha", "Vision Arsha", "Visions Arsha"],
+    type: "Apartment", // [B] p2 "premium residences", p7–p8 floor plans
+    developer: "vision-infra", // [B] p1 "A project by Vision Infra"
+    area: "kollur", // Tellapur is listed under Kollur (content/areas.ts)
+    locality: "Tellapur", // [B] p1 "Tellapur, Hyderabad", p2
+    configuration: "2, 2.5, 3, 3.5 BHK", // [B] p7–p8 area statements, [M]
+    bhk: [2, 2.5, 3, 3.5],
+    // [B] p7 (Blocks A, D, G) and p8 (Blocks B, C, E, F): saleable 1,390
+    // (2 and 2.5 BHK), 1,625 / 1,845 / 2,000 / 2,115 (3 BHK), 2,355 / 2,700 (3.5 BHK).
+    areaSqft: { min: 1390, max: 2700 },
+    rera: [{ number: "P01100005595" }], // [B] p1 "TS RERA Regn. No. - P01100005595", [M]
+    images: [
+      render("visions-arsha/1.webp", "Vision's Arsha towers seen from the road"), // [B] p2 "Front elevation", 3042×1838
+      render("visions-arsha/2.webp", "Master plan of Vision's Arsha: seven towers around a central courtyard beside the 100 ft road"), // [B] p6, 3309×3322
+      render("visions-arsha/3.webp", "Clubhouse and swimming pool at Vision's Arsha"), // [B] p4 "Club House", 1579×1024
+      render("visions-arsha/4.webp", "Central park from above at Vision's Arsha"), // [B] p3 "Central Park – Aerial View", 2001×1149
+      render("visions-arsha/5.webp", "Jungle play area with swings under the stilt at Vision's Arsha"), // [B] p3 "Jungle Play Area – Stilt", 1840×1149
+    ],
+    order: 13,
+    // [B] p2: 11 acres, 7 towers, "DS + 28 Floors", 1561 units, on the 100 ft road.
+    // [B] p5: 3.5-acre central courtyard. [B] p3–p4: 45,000 sq.ft clubhouse,
+    // 10,000 sq.ft sports complex, 90+ amenities. [B] p6: temple (master plan
+    // item 21). [B] p9: one EV charging point for each apartment.
+    overview:
+      "2, 2.5, 3 and 3.5 BHK apartments by Vision Infra in Tellapur, Kollur, from 1,390 to 2,700 sq.ft: 1,561 homes in seven towers of 28 floors on 11 acres, beside a 100 ft road and around a 3.5-acre central courtyard. The community has a 45,000 sq.ft clubhouse, a 10,000 sq.ft sports complex and 90+ amenities, a temple within the grounds, and an EV charging point for each apartment.",
+  }),
 ];
 
 /**

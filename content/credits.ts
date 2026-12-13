@@ -48,6 +48,7 @@ const BRIGADE = "Brigade Enterprises Ltd (Brigade Group)";
 const VAISHNAOI = "Vaishnaoi Group";
 const SREENIVASA = "Sreenivasa Constructions";
 const GODREJ = "Godrej Properties Ltd";
+const VISION = "Vision Infra";
 
 const dev = (file: string, sourceUrl: string, sourcePage: string, owner: string, basis: CreditBasis, note?: string): Credit => ({
   file,
@@ -76,6 +77,9 @@ const ECO_UP = "https://sreenivasa.in/wp-content/uploads/";
 const GODREJ_SITE = "https://www.godrejproperties.com";
 const GEP = (page: number) =>
   `Official brochure "Lowres_GPNH-05_ Godrej Epoque_Flipchart" (RERA P02400011291), page ${page}. Page 1 states "AI generated image used for representational purposes only"; shown with a "Representational image" label. Supplied by the client`;
+const VISION_SITE = "https://www.vidipl.com";
+const ARSHA_PDF = (page: number) =>
+  `Vision Infra brochure: official Vision's Arsha brochure "643402835O-1757133844255.pdf" (TS RERA P01100005595), page ${page}; image extracted as embedded, not cropped. Supplied by the client`;
 const GBA_PDF = (page: number) =>
   `Official brochure "Godrej HYD_Brochure-29-06-26" (RERA P02200010981), page ${page}, marked "Artistic impression. Not actual site image."; supplied by the client`;
 
@@ -135,6 +139,10 @@ export const projectCredits: Credit[] = [
   ...([[2, 16], [3, 14], [4, 25]] as const).map(([file, page]) =>
     dev(`/projects/godrej-epoque/${file}.webp`, GODREJ_SITE, GODREJ_SITE, GODREJ, "Developer brochure — marked AI-generated/representational by the developer", GEP(page)),
   ),
+
+  ...([[1, 2], [2, 6], [3, 4], [4, 3], [5, 3]] as const).map(([file, page]) =>
+    dev(`/projects/visions-arsha/${file}.webp`, VISION_SITE, VISION_SITE, VISION, "Developer brochure", ARSHA_PDF(page)),
+  ),
 ];
 
 export const logoCredits: Credit[] = [
@@ -149,6 +157,15 @@ export const logoCredits: Credit[] = [
     sourcePage: GODREJ_SITE,
     basis: "Developer official site",
     note: "Official SVG saved manually from godrejproperties.com by the site owner (the site refuses automated access). Unaltered; contained no scripts or external references.",
+  },
+  {
+    file: "/partners/vision-infra.png",
+    usedFor: "Partner logo",
+    owner: VISION,
+    sourceUrl: VISION_SITE,
+    sourcePage: VISION_SITE,
+    basis: "Developer brochure",
+    note: "Vector logo on page 1 of the official Vision's Arsha brochure (supplied by the client), rendered to a transparent PNG at 16x. Not redrawn or recoloured; the words “A project by” beside it are left out.",
   },
   { file: "/partners/sreenivasa-constructions.webp", usedFor: "Partner logo", owner: SREENIVASA, sourceUrl: "https://sreenivasa.in/wp-content/uploads/2026/03/sreenivasa-constructions-logo-scaled.webp", sourcePage: "https://sreenivasa.in/", basis: "Developer official site" },
 ];

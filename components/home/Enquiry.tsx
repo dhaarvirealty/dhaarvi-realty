@@ -1,6 +1,6 @@
 import { enquiryImage } from "@/content/home";
 import { settings } from "@/content/settings";
-import { instagram, mailHref, secondaryPhone, telHref, whatsappHref } from "@/lib/whatsapp";
+import { instagram, mailHref, telHref, whatsappHref } from "@/lib/whatsapp";
 import { FadeUp, Unmask } from "@/components/motion";
 import { InstagramIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { NextSteps } from "@/components/contact/NextSteps";
@@ -85,11 +85,6 @@ export function Enquiry({ variant = "home", number = "07" }: { variant?: "home" 
                 <Contact href={telHref()} icon={<PhoneIcon />}>
                   {settings.phone}
                 </Contact>
-                {secondaryPhone() && (
-                  <Contact href={secondaryPhone()!.href} icon={<PhoneIcon />}>
-                    {secondaryPhone()!.label}
-                  </Contact>
-                )}
                 <Contact href={whatsappHref()} icon={<WhatsAppIcon className="h-4 w-4" />} external>
                   Chat on WhatsApp
                 </Contact>

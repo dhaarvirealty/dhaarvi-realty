@@ -51,7 +51,7 @@ Each category has its own page, with a hero chosen from the data (`lib/category-
 - **Photo hero ("project spotlight").** Used when the category has real covers that fill the frame without being stretched beyond 1.25×. It shows up to 3 projects whose main type is that category, featured first. Each slide has a caption with the project name, developer, area, one key fact (its BHK range, else its possession year) and "View project →". Today: Apartments shows The Prestige City, Golden Grove and Brigade Barcelona; Villas shows Southwoods only.
 - **Illustrated hero.** Used when there are no such photos (Plots, Commercial today). It shows an original line drawing with Enquire and WhatsApp buttons.
 - **Choosing images by hand.** To pick a category's hero images yourself, list them in `content/category-heroes.ts`. Images that fail the 1.25× rule are still left out.
-- **Developers and facts.** The line "From Prestige Group, Godrej Properties, Brigade Group and 2 more." names the category's developers, most projects first. The facts are counted from the listings: number of projects, then BHK range · sizes · possession years. Each of those shows only when every listing in the category has it; if one listing lacks it, the fact is left out (same rule for all four categories). Today Apartments shows "11 projects · 2–5 BHK" (sq.ft is missing on 5 projects, possession on Godrej Epoque and Prestige Vaishnaoi Rainbow Waters) and Villas shows "2 projects" (no villa BHK for The Prestige City, no possession year for Southwoods). Filling those fields in brings the facts back by themselves.
+- **Developers and facts.** The line "From Prestige Group, Godrej Properties, Brigade Group and 3 more." names the category's developers, most projects first. The facts are counted from the listings: number of projects, then BHK range · sizes · possession years. Each of those shows only when every listing in the category has it; if one listing lacks it, the fact is left out (same rule for all four categories). Today Apartments shows "12 projects · 2–5 BHK" (sq.ft is missing on 5 projects, possession on Godrej Epoque, Prestige Vaishnaoi Rainbow Waters and Vision's Arsha) and Villas shows "2 projects" (no villa BHK for The Prestige City, no possession year for Southwoods). Filling those fields in brings the facts back by themselves.
 - **Location.** Areas are chosen only in the filter panel below the hero; the hero has no area links.
 - **When a page exists.** A category page, its nav item and its sitemap entry exist only while the category has listings.
 
@@ -106,6 +106,10 @@ Search also matches project names (and a project's own `aliases`: other spelling
 ## Developers and partner logos: `content/developers.ts`
 
 Without a logo, the homepage partner strip sets each developer's name as a Cormorant wordmark, with its project count, linking to its projects.
+
+Each developer has a `name` ("Prestige Group") and may have a `shortName` ("Prestige") and its official `website`. Every developer list in running text is built from this file (developers with at least one listing, in file order): the Home hero line and "Our story", the founder story, the /about intro, and the SEO descriptions (`developerShortNames()` / `developerFullNames` in `content/home.ts`). A new developer with a listing therefore appears everywhere by itself, including a Home hero slide when its cover is at least 1600px wide.
+
+If a developer's logo exists only in its brochure, render the brochure's vector artwork to a transparent PNG (as for Vision Infra: pdf.js at 16x, nothing redrawn or recoloured) and record the page in `logoCredits`.
 
 To show an official logo (only with the developer's written permission, and only their own file, never redrawn or recoloured by us):
 

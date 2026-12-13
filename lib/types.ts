@@ -45,6 +45,10 @@ export type DeveloperLogo = {
 export type Developer = {
   slug: string;
   name: string;
+  /** How running text names the developer in a list, e.g. "Prestige" ("Homes by Prestige, Godrej…"). Defaults to `name`. */
+  shortName?: string;
+  /** The developer's official website (the source for its facts and logo). */
+  website?: string;
   /** Only with the developer's permission. Until then the name is set as a text wordmark. */
   logo?: DeveloperLogo;
   /**

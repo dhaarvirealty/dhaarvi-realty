@@ -10,7 +10,7 @@ import { Photo } from "@/components/home/Photo";
 import { FadeUp } from "@/components/motion";
 import { ButtonLink } from "@/components/ui/Button";
 import { settings } from "@/content/settings";
-import { clientFacts } from "@/content/home";
+import { clientFacts, developerShortNames } from "@/content/home";
 import { propertyBySlug } from "@/content/properties";
 import { developerBySlug } from "@/content/developers";
 import { placeLine } from "@/lib/format";
@@ -40,7 +40,7 @@ export default function AboutPage() {
         crumbs={[{ name: "About", href: "/about" }]}
         eyebrow="About Dhaarvi"
         title={["Building trust,", "creating landmarks."]}
-        intro={`Dhaarvi Realty is a Hyderabad real-estate sales partner for Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa projects, with ${clientFacts.yearsExperience} years of experience and ${clientFacts.clientDeals} successful client deals.`}
+        intro={`Dhaarvi Realty is a Hyderabad real-estate sales partner for ${developerShortNames()} projects, with ${clientFacts.yearsExperience} years of experience and ${clientFacts.clientDeals} successful client deals.`}
       />
 
       <section aria-label="At a glance" className="bg-linen pb-8 md:pb-12">

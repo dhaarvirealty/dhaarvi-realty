@@ -89,8 +89,9 @@ const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "e
 /** "six" for 6 (up to ten), else the digits: for counts inside sentences. */
 export const countWord = (n: number) => WORDS[n] ?? String(n);
 
-/** "A, B and C". */
-export const listAnd = (items: string[]) => (items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`);
+/** "A, B and C" (or "A, B or C" with conj "or"). */
+export const listAnd = (items: string[], conj: "and" | "or" = "and") =>
+  items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} ${conj} ${items.at(-1)}`;
 
 export function plural(n: number, one: string, many = `${one}s`) {
   return `${n} ${n === 1 ? one : many}`;
