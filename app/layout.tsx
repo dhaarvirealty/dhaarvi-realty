@@ -3,6 +3,10 @@ import { Cormorant_Garamond, Inter } from "next/font/google";
 import { SmoothScroll } from "@/components/motion";
 import { Analytics } from "@/components/analytics/Analytics";
 import { ALLOW_INDEXING, SITE_URL } from "@/lib/site";
+import { areaNames, developerShortNames } from "@/content/home";
+import { fit } from "@/lib/seo";
+import { countWord } from "@/lib/format";
+import { areas } from "@/content/areas";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -23,8 +27,12 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Dhaarvi Realty · Apartments and villas in Hyderabad", template: "%s · Dhaarvi Realty" },
-  description:
-    "Dhaarvi Realty, Hyderabad: apartments and villas by Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa in Rajendra Nagar, Kokapet, Mamidipally, Kollur and Kukatpally.",
+  // Built from the data (developers with listings, every area), so new ones appear
+  // by themselves; names the areas while that fits 160 characters, else counts them.
+  description: fit(
+    `Dhaarvi Realty, Hyderabad: apartments and villas by ${developerShortNames()} in ${areaNames}.`,
+    `Dhaarvi Realty, Hyderabad: apartments and villas by ${developerShortNames()} in ${countWord(areas.length)} Hyderabad areas.`,
+  ),
   applicationName: "Dhaarvi Realty",
   openGraph: { type: "website", siteName: "Dhaarvi Realty", locale: "en_IN" },
   twitter: { card: "summary_large_image" },

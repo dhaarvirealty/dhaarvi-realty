@@ -65,14 +65,14 @@ describe("spotlight captions", () => {
 
 describe("headline block, from the data only", () => {
   it("names the category's developers, most projects first", () => {
-    expect(developerLine("apartment")).toBe("From Prestige Group, Godrej Properties, Brigade Group and 2 more.");
+    expect(developerLine("apartment")).toBe("From Prestige Group, Godrej Properties, Brigade Group and 3 more.");
     expect(developerLine("villa")).toMatch(/^From (Prestige Group|Vaishnaoi Group) and (Prestige Group|Vaishnaoi Group)\.$/);
     expect(developerLine("plot")).toBeUndefined();
   });
 
   it("today's data: a fact shows only when every listing in the category has it", () => {
     // 5 of 11 apartments have no sq.ft; Godrej Epoque and Prestige Vaishnaoi Rainbow Waters have no possession year: both left out.
-    expect(heroFacts("apartment")).toEqual(["11 projects", "2–5 BHK"]);
+    expect(heroFacts("apartment")).toEqual(["12 projects", "2–5 BHK"]);
     // The Prestige City's BHKs are its apartments; Southwoods has no possession year.
     expect(heroFacts("villa")).toEqual(["2 projects"]);
     expect(heroFacts("plot")).toEqual([]);
@@ -85,7 +85,7 @@ describe("headline block, from the data only", () => {
   it("shows BHK, sizes and possession once every listing has them, in all four categories", () => {
     const full = (p: Property, i: number): Property => ({ ...p, areaSqft: { min: 1000 + i, max: 2000 + i }, possession: `${2028 + (i % 3)}` });
     const apartments = listingsIn("apartment", properties).map(full);
-    expect(heroFacts("apartment", apartments)).toEqual(["11 projects", "2–5 BHK", "1,000 – 2,010 sq.ft", "Possession 2028–2030"]);
+    expect(heroFacts("apartment", apartments)).toEqual(["12 projects", "2–5 BHK", "1,000 – 2,011 sq.ft", "Possession 2028–2030"]);
 
     const villas = listingsIn("villa", properties).filter((p) => p.type === "Villa").map(full);
     expect(heroFacts("villa", villas)).toEqual(["1 project", "4–5 BHK", "1,000 – 2,000 sq.ft", "Possession 2028"]);
@@ -100,7 +100,7 @@ describe("headline block, from the data only", () => {
   });
 
   it("'See all' counts the category", () => {
-    expect(seeAllLabel("apartment")).toBe("See all 11 apartments");
+    expect(seeAllLabel("apartment")).toBe("See all 12 apartments");
     expect(seeAllLabel("villa")).toBe("See all 2 villas");
   });
 });
@@ -115,7 +115,7 @@ describe("category SEO", () => {
 
   it("descriptions are computed from the data", () => {
     expect(CATEGORY_SEO.apartment.description).toBe(
-      "11 apartment projects by 5 developers across 6 Hyderabad areas, prices on request. Our team guides you from shortlist to booking.",
+      "12 apartment projects by 6 developers across 6 Hyderabad areas, prices on request. Our team guides you from shortlist to booking.",
     );
   });
 });

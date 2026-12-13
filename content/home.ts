@@ -2,10 +2,18 @@ import type { Stat, TeamMember } from "@/lib/types";
 import { atmosphere } from "./credits";
 import { properties } from "./properties";
 import { areas } from "./areas";
+import { developers } from "./developers";
 import { countWord, listAnd } from "@/lib/format";
 
 /** The areas as named in running text, from content/areas.ts: "Mamidipally – RGIA Road" reads "Mamidipally". */
-const areaNames = listAnd(areas.map((a) => a.name.split(" – ")[0]));
+export const areaNames = listAnd(areas.map((a) => a.name.split(" – ")[0]));
+
+/** Developers with at least one listing, in content/developers.ts order (the partners strip shows the same set). */
+export const partnerDevelopers = developers.filter((d) => properties.some((p) => p.developer === d.slug));
+/** "Prestige, Godrej, Brigade, Vaishnaoi, Sreenivasa and Vision Infra" (or "… or …"). */
+export const developerShortNames = (conj: "and" | "or" = "and") => listAnd(partnerDevelopers.map((d) => d.shortName ?? d.name), conj);
+/** "Prestige Group, Godrej Properties, … and Vision Infra". */
+export const developerFullNames = listAnd(partnerDevelopers.map((d) => d.name));
 
 // Homepage and About copy. Facts only from what the client has confirmed:
 // Hyderabad, the developers and the areas (from the data), plus `clientFacts`
@@ -17,7 +25,7 @@ const areaNames = listAnd(areas.map((a) => a.name.split(" – ")[0]));
 // should confirm they match how Dhaarvi works before launch.
 
 export const hero: { intro: string } = {
-  intro: "Homes by Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa across Hyderabad, with one point of contact from the first call to booking.",
+  intro: `Homes by ${developerShortNames()} across Hyderabad, with one point of contact from the first call to booking.`,
 };
 
 /**
@@ -69,12 +77,13 @@ export const showFounderOnHome = true;
 
 /**
  * Founder story, approved by the client on 10 Dec 2026 together with portrait
- * (b). Facts are the client's own: 5+ years, 80+ client deals, the five
- * developers. Change the wording only with the client. The area list is built
- * from content/areas.ts (agreed 12 Dec 2026), so a new area appears by itself.
+ * (b). Facts are the client's own: 5+ years, 80+ client deals. Change the
+ * wording only with the client. The area list (agreed 12 Dec 2026) and the
+ * developer list (agreed 14 Dec 2026; the client is told) are built from the
+ * data, so a new area or developer appears by itself.
  */
 const founderStory = (shortName: string) => [
-  `${shortName} founded Dhaarvi Realty with a simple aim: to make buying a new home in Hyderabad clearer and easier to trust. In more than five years as a real-estate sales partner, he has closed 80+ successful client deals, working with leading developers including Prestige Group, Godrej Properties, Brigade Group, Vaishnaoi Group and Sreenivasa Constructions.`,
+  `${shortName} founded Dhaarvi Realty with a simple aim: to make buying a new home in Hyderabad clearer and easier to trust. In more than five years as a real-estate sales partner, he has closed 80+ successful client deals, working with leading developers including ${developerFullNames}.`,
   `His work centres on the neighbourhoods where Hyderabad is growing fastest: ${areaNames}. He helps buyers compare projects side by side, understand each one’s RERA registration and possession timeline, and move from the first site visit to booking with our team beside them at every step.`,
   `For ${shortName}, every deal rests on the same thing: honest advice, so that clients come back and refer their families and friends.`,
 ];
@@ -94,8 +103,8 @@ export const founder: (TeamMember & { story: string[]; shortName: string }) | nu
 
 /** Brand-led company story: Home "Our story" (and About while there's no founder block). */
 export const story: string[] = [
-  `Dhaarvi Realty is a Hyderabad real-estate sales partner with ${clientFacts.yearsExperience} years of experience and ${clientFacts.clientDeals} successful client deals, working with Prestige Group, Godrej Properties, Brigade Group, Vaishnaoi Group and Sreenivasa Constructions.`,
-  "We help buyers compare projects in Rajendra Nagar, Kokapet, Mamidipally, Kollur and Kukatpally, and stay with them from the first call to booking.",
+  `Dhaarvi Realty is a Hyderabad real-estate sales partner with ${clientFacts.yearsExperience} years of experience and ${clientFacts.clientDeals} successful client deals, working with ${developerFullNames}.`,
+  `We help buyers compare projects in ${areaNames}, and stay with them from the first call to booking.`,
 ];
 
 /** Real numbers only (SPEC 4.5): the client's facts plus counts from the data. Shown on Home and About ("Our story"). */

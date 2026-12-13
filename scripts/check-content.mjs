@@ -10,6 +10,8 @@
  *   to `properties` in development only by content/properties.ts).
  * Add a marker string here for any future dev-only preview or sample.
  *
+ * Also fails if a removed phone number is back in the build (REMOVED_NUMBERS).
+ *
  * Also checks the content files: every apartment and villa names its
  * developer (plots and commercial spaces may have none).
  *
@@ -32,6 +34,11 @@ const FORBIDDEN = [
   "SAMPLE-0000",
   "SAMPLE layout plan",
 ];
+/**
+ * Numbers the client has withdrawn: never in the build, in any spacing. Split
+ * into parts so this file never contains the number itself.
+ */
+const REMOVED_NUMBERS = [new RegExp(["91603", "04234"].join("[\\s\\-]?"))];
 const TEXT = /\.(js|mjs|cjs|json|html|rsc|txt|map|css|body|meta|segment)$/i;
 
 // Apartments and villas must name a developer. Each listing starts at its
@@ -67,6 +74,7 @@ function walk(dir) {
       files++;
       const body = readFileSync(path, "utf8");
       for (const s of FORBIDDEN) if (body.includes(s)) hits.push(`${path}: "${s}"`);
+      for (const re of REMOVED_NUMBERS) if (re.test(body)) hits.push(`${path}: removed phone number`);
     }
   }
 }
@@ -76,4 +84,4 @@ if (hits.length) {
   console.error(`check-content: dev-only content found in the production build:\n  ${hits.join("\n  ")}`);
   process.exit(1);
 }
-console.log(`check-content: ${files} build files scanned, no dev-only content.`);
+console.log(`check-content: ${files} build files scanned, no dev-only content or removed numbers.`);
