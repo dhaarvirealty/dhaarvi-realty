@@ -7,8 +7,6 @@ export type SocialNetwork = "instagram" | "facebook" | "linkedin" | "youtube";
 export type Settings = {
   /** Main number: calls and every WhatsApp link. */
   phone: string;
-  /** Second number for calls only (tel: links and text). Never in wa.me links. */
-  phoneSecondary?: string;
   /** Digits only with country code, no + or spaces (used for wa.me links). */
   whatsapp: string;
   city: string;
@@ -24,7 +22,6 @@ export type Settings = {
 
 export const settings: Settings = {
   phone: "+91 95815 88858",
-  phoneSecondary: "+91 91603 04234",
   whatsapp: "919581588858",
   city: "Hyderabad",
   socials: [{ network: "instagram", url: "https://www.instagram.com/dhaarvirealty" }],

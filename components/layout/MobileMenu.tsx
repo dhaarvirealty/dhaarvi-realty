@@ -8,7 +8,7 @@ import { settings } from "@/content/settings";
 import { DURATION, EASE_LUXE, STAGGER } from "@/components/motion";
 import { buttonClass } from "@/components/ui/Button";
 import { CloseIcon, InstagramIcon, PhoneIcon, SearchIcon, WhatsAppIcon } from "@/components/ui/icons";
-import { instagram, secondaryPhone, telHref, whatsappHref } from "@/lib/whatsapp";
+import { instagram, telHref, whatsappHref } from "@/lib/whatsapp";
 import { Logo } from "./Logo";
 import { useModal } from "./useModal";
 
@@ -36,7 +36,6 @@ export function MobileMenu({
   useModal(open, panel, onClose);
 
   const tel = telHref();
-  const second = secondaryPhone();
 
   const panelMotion = reduce
     ? {
@@ -139,12 +138,6 @@ export function MobileMenu({
                   <PhoneIcon className="h-4 w-4 text-champagne" />
                   {settings.phone}
                 </p>
-              )}
-              {second && (
-                <a href={second.href} className="flex items-center gap-3 text-linen">
-                  <PhoneIcon className="h-4 w-4 text-champagne" />
-                  {second.label}
-                </a>
               )}
               <a
                 href={whatsappHref()}

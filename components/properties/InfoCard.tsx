@@ -1,7 +1,7 @@
 import type { Property } from "@/lib/types";
 import { settings } from "@/content/settings";
 import { infoRows, isRent, listingNoun, priceHeading, priceLine, whatsappMessage } from "@/lib/category";
-import { secondaryPhone, telHref, whatsappHref } from "@/lib/whatsapp";
+import { telHref, whatsappHref } from "@/lib/whatsapp";
 import { buttonClass, ButtonLink } from "@/components/ui/Button";
 import { PhoneIcon, WhatsAppMark } from "@/components/ui/icons";
 
@@ -20,7 +20,6 @@ function Row({ label, value }: { label: string; value: string }) {
 /** Key facts + enquiry actions. Sticky beside the content on desktop, in flow on mobile. */
 export function InfoCard({ property: p }: { property: Property }) {
   const tel = telHref();
-  const second = secondaryPhone();
   return (
     <aside aria-label="Key facts and enquiry" data-track-area="property-info" data-property={p.name} className="rounded-sm bg-white p-7 shadow-raised md:p-9">
       <div className="flex flex-wrap items-center gap-2">
@@ -59,14 +58,6 @@ export function InfoCard({ property: p }: { property: Property }) {
             <PhoneIcon />
             {settings.phone}
           </p>
-        )}
-        {second && (
-          <a
-            href={second.href}
-            className="flex min-h-11 items-center justify-center gap-2 rounded-sm text-sm text-espresso underline decoration-clay/40 underline-offset-4 transition-colors duration-500 hover:text-clay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay"
-          >
-            or call {second.label}
-          </a>
         )}
       </div>
     </aside>

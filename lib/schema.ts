@@ -9,8 +9,6 @@ import { heroFacts, isCommercial, isLand, isRent, leaseTerms } from "./category"
 
 const ORG_ID = `${SITE_URL}/#organization`;
 const telephone = settings.phone.replace(/\s/g, "");
-// Calls only: the main number, plus the secondary one when set (never WhatsApp).
-const phones = [settings.phone, settings.phoneSecondary].filter((n): n is string => !!n).map((n) => n.replace(/\s/g, ""));
 
 /**
  * Home only: the business. Name, logo, url, telephone (plus a ContactPoint
@@ -30,7 +28,7 @@ export function realEstateAgent(): WithContext<RealEstateAgent> {
     image: `${SITE_URL}/opengraph-image`,
     slogan: "Building trust • Creating landmarks",
     telephone,
-    contactPoint: phones.map((t) => ({ "@type": "ContactPoint", telephone: t, contactType: "sales", areaServed: "IN" })),
+    contactPoint: [telephone].map((t) => ({ "@type": "ContactPoint", telephone: t, contactType: "sales", areaServed: "IN" })),
     ...(settings.email ? { email: settings.email } : {}),
     areaServed: areas.map((a) => ({ "@type": "Place", name: `${a.name}, ${a.city}` })),
     ...(settings.socials.length ? { sameAs: settings.socials.map((s) => s.url) } : {}),

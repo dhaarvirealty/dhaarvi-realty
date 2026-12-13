@@ -2,7 +2,7 @@ import { areas } from "@/content/areas";
 import { settings } from "@/content/settings";
 import { pageQuote } from "@/content/testimonials";
 import { PullQuote } from "@/components/ui/PullQuote";
-import { instagram, secondaryPhone, telHref } from "@/lib/whatsapp";
+import { instagram, telHref } from "@/lib/whatsapp";
 import { InstagramIcon } from "@/components/ui/icons";
 
 const STEPS = [
@@ -49,16 +49,6 @@ export function NextSteps() {
             <a href={telHref()} className={callLink}>
               {settings.phone}
             </a>
-            {secondaryPhone() && (
-              <>
-                <span aria-hidden className="text-taupe">
-                  ·
-                </span>
-                <a href={secondaryPhone()!.href} className={callLink}>
-                  {secondaryPhone()!.label}
-                </a>
-              </>
-            )}
           </p>
         </div>
       )}

@@ -10,16 +10,10 @@ export function whatsappHref(message = "Hello Dhaarvi Realty, I'd like to know m
   return number ? `https://wa.me/${number}?text=${text}` : `https://wa.me/?text=${text}`;
 }
 
-/** tel: link for the main number, or another number (the secondary one). */
+/** tel: link for the main number (or another number passed in). */
 export function telHref(phone: string | undefined = settings.phone): string | undefined {
   const digits = (phone ?? "").replace(/[^\d+]/g, "");
   return digits.length >= 8 ? `tel:${digits}` : undefined;
-}
-
-/** The secondary call number and its tel: link, when set. Calls only: never used for WhatsApp. */
-export function secondaryPhone(): { label: string; href: string } | null {
-  const href = telHref(settings.phoneSecondary);
-  return settings.phoneSecondary && href ? { label: settings.phoneSecondary, href } : null;
 }
 
 /** The Instagram profile (exact URL from settings) and its "@handle", when set. */
