@@ -9,15 +9,15 @@ const fake = (slug: string, developer: string | undefined, order: number, featur
 describe("Home hero slides: one per developer first, then the normal order", () => {
   it("today's data: every developer with a qualifying cover gets a slide", () => {
     const devs = new Set(heroSlides.map((s) => s.developer));
-    expect([...devs].sort()).toEqual(["Brigade Group", "Godrej Properties", "Prestige Group", "Sreenivasa Constructions", "Vaishnaoi Group"]);
+    expect([...devs].sort()).toEqual(["Brigade Group", "Godrej Properties", "Prestige Group", "Sreenivasa Constructions", "Vaishnaoi Group", "Vision Infra"]);
     expect(heroSlides).toHaveLength(HERO_MAX_SLIDES);
     expect(heroSlides.map((s) => s.slug)).toEqual([
       "the-prestige-city",
-      "prestige-golden-grove",
       "brigade-barcelona",
       "vaishnaoi-southwoods",
       "godrej-brooklyn-avenue",
       "sonthalia-ecorise-by-sreenivasa",
+      "visions-arsha",
     ]);
   });
 

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import type { Property } from "./types";
 import { SITE_URL } from "./site";
-import { formatRent, placeLine, plural } from "./format";
+import { countWord, formatRent, placeLine, plural } from "./format";
 import { approvalLabel, CATEGORY_PAGES, hasListings, listingsIn, facingLabel, fitOutLabel, isCommercial, isLand, isRent, type PageCategory, homeCategoriesIntro } from "./category";
 import { heroImages } from "./category-hero";
 import { settings } from "@/content/settings";
-import { clientFacts } from "@/content/home";
-import { areaBySlug } from "@/content/areas";
+import { areaNames, clientFacts, developerCount, developerShortNames } from "@/content/home";
+import { areaBySlug, areas } from "@/content/areas";
 import { developerBySlug } from "@/content/developers";
 
 /**
@@ -40,6 +40,9 @@ type PageSeo = { path: string; title: string; description: string; priority: num
 
 const phone = settings.phone;
 
+/** Descriptions built from the data: the full wording when it fits 160 characters, else the shorter one. */
+export const fit = (full: string, short: string) => (full.length <= 160 ? full : short);
+
 /** Every indexable page except projects (those come from content/properties.ts). Order = sitemap order. */
 export const PAGES = {
   home: {
@@ -55,22 +58,27 @@ export const PAGES = {
   properties: {
     path: "/properties",
     title: "Properties",
-    description:
-      "Apartments and villas by Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa in Rajendra Nagar, Kokapet, Mamidipally, Kollur and Kukatpally, Hyderabad.",
+    description: fit(
+      `Apartments and villas by ${developerShortNames()} in ${areaNames}, Hyderabad.`,
+      `Apartments and villas by ${developerShortNames()} in ${countWord(areas.length)} Hyderabad areas, with filters for area, developer and BHK.`,
+    ),
     priority: 0.9,
     changeFrequency: "weekly",
   },
   about: {
     path: "/about",
     title: "About",
-    description: `About Dhaarvi Realty, Hyderabad: ${clientFacts.yearsExperience} years and ${clientFacts.clientDeals} client deals as a sales partner for Prestige, Godrej, Brigade, Vaishnaoi and Sreenivasa homes.`,
+    description: `About Dhaarvi Realty, Hyderabad: ${clientFacts.yearsExperience} years and ${clientFacts.clientDeals} client deals as a sales partner for ${developerShortNames()} homes.`,
     priority: 0.6,
     changeFrequency: "monthly",
   },
   contact: {
     path: "/contact",
     title: "Contact",
-    description: `Contact Dhaarvi Realty in Hyderabad: WhatsApp or call ${phone}, or send an enquiry about a Prestige, Godrej, Brigade, Vaishnaoi or Sreenivasa project.`,
+    description: fit(
+      `Contact Dhaarvi Realty in Hyderabad: WhatsApp or call ${phone}, or send an enquiry about a ${developerShortNames("or")} project.`,
+      `Contact Dhaarvi Realty in Hyderabad: WhatsApp or call ${phone}, or send an enquiry about a project from any of our ${countWord(developerCount)} developers.`,
+    ),
     priority: 0.6,
     changeFrequency: "monthly",
   },

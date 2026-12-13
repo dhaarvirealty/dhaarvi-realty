@@ -128,9 +128,9 @@ describe("sitemap.xml and robots.txt", () => {
     expect(urls.some((u) => u.includes("/tokens"))).toBe(false);
   });
 
-  it("23 URLs on the apex, every lastmod 2026-12-12 or later", () => {
+  it("24 URLs on the apex, every lastmod 2026-12-12 or later", () => {
     expect(CONTENT_UPDATED).toBe("2026-12-12");
-    expect(entries).toHaveLength(23);
+    expect(entries).toHaveLength(24);
     for (const e of entries) expect(new Date(e.lastModified!).getTime()).toBeGreaterThanOrEqual(Date.parse("2026-12-12"));
   });
 

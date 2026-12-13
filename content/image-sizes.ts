@@ -46,4 +46,9 @@ export const imageSizes: Record<string, readonly [number, number]> = {
   "/projects/vaishnaoi-southwoods/1.webp": [1920, 1080],
   "/projects/vaishnaoi-southwoods/2.webp": [1920, 1080],
   "/projects/vaishnaoi-southwoods/3.webp": [1920, 800],
+  "/projects/visions-arsha/1.webp": [2400, 1450],
+  "/projects/visions-arsha/2.webp": [2391, 2400],
+  "/projects/visions-arsha/3.webp": [1579, 1024],
+  "/projects/visions-arsha/4.webp": [2001, 1149],
+  "/projects/visions-arsha/5.webp": [1840, 1149],
 };
